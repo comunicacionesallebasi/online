@@ -56,7 +56,9 @@
           return;
         }
         cont.innerHTML = "";
-        data.items.forEach(item => {
+        // Los catálogos más recientes (últimos en la hoja LISTADOS) aparecen primero
+        const items = data.items.slice().reverse();
+        items.forEach(item => {
           const btn = document.createElement("button");
           btn.className = "btn";
           btn.textContent = item.nombre;
@@ -70,7 +72,7 @@
         // VERSION 5: precarga todos los catálogos en segundo plano.
         // Cuando el usuario haga clic en un catálogo, la respuesta ya
         // está guardada en sessionStorage → apertura casi instantánea.
-        prefetchCatalogs(data.items);
+        prefetchCatalogs(items);
 
       } catch (e) {
         cont.innerHTML = '<p class="estado">No se pudo cargar el menú. Intenta de nuevo más tarde.</p>';
